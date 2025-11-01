@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TallerSemana3Gordon.Views.Principal"
+             Title="Contactos (Vista única)"
+             BackgroundColor="#F5F6FA">
+
+    <ContentPage.Resources>
+        <Style TargetType="Entry">
+            <Setter Property="TextColor" Value="Black"/>
+            <Setter Property="PlaceholderColor" Value="#6B7280"/>
+            <Setter Property="BackgroundColor" Value="White"/>
+            <Setter Property="FontSize" Value="16"/>
+        </Style>
+        <Style TargetType="Picker">
+            <Setter Property="TextColor" Value="Black"/>
+            <Setter Property="TitleColor" Value="#6B7280"/>
+            <Setter Property="BackgroundColor" Value="White"/>
+            <Setter Property="FontSize" Value="16"/>
+        </Style>
+        <Style TargetType="DatePicker">
+            <Setter Property="TextColor" Value="Black"/>
+            <Setter Property="BackgroundColor" Value="White"/>
+            <Setter Property="FontSize" Value="16"/>
+        </Style>
+        <Style x:Key="Etiqueta" TargetType="Label">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="TextColor" Value="#374151"/>
+            <Setter Property="VerticalTextAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="Dato" TargetType="Label">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="TextColor" Value="#111827"/>
+            <Setter Property="LineBreakMode" Value="WordWrap"/>
+            <Setter Property="VerticalTextAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#B39DDB"/>
+            <Setter Property="TextColor" Value="Black"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="14,12"/>
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+            <Image Source="usuario.png" HeightRequest="110" HorizontalOptions="Center" Margin="0,0,0,8"/>
+
+            <Frame Padding="16" CornerRadius="12" HasShadow="True" BackgroundColor="White">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Ingresar contacto" FontSize="18" FontAttributes="Bold" />
+                    <Label Text="Identificación" />
+                    <Picker x:Name="pkTipo" Title="Seleccione tipo" />
+                    <Entry x:Name="txtIdent" Placeholder="Número de identificación" Keyboard="Numeric" />
+                    <Label Text="Nombres" />
+                    <Entry x:Name="txtNombres" Placeholder="Nombres" />
+                    <Label Text="Apellidos" />
+                    <Entry x:Name="txtApellidos" Placeholder="Apellidos" />
+                    <Label Text="Fecha" />
+                    <DatePicker x:Name="dpFecha" />
+                    <Label Text="Correo" />
+                    <Entry x:Name="txtCorreo" Placeholder="correo@dominio.com" Keyboard="Email" />
+                    <Label Text="Salario" />
+                    <Entry x:Name="txtSalario" Placeholder="0.00" Keyboard="Numeric" />
+                    <Button Text="Visualizar en Vista 2 (debajo)" Clicked="BtnVisualizar_Clicked"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame Padding="16" CornerRadius="12" HasShadow="True" BackgroundColor="White" x:Name="frResumen" IsVisible="False">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Resumen (Vista 2)" FontSize="18" FontAttributes="Bold" />
+
+                    <Grid ColumnDefinitions="160,*"
+                          RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+                          ColumnSpacing="8" RowSpacing="10" Margin="0,4,0,8">
+
+                        <Label Style="{StaticResource Etiqueta}" Text="Identificación:" Grid.Row="0" Grid.Column="0"/>
+                        <Label x:Name="lblTipoId" Style="{StaticResource Dato}" Grid.Row="0" Grid.Column="1"/>
+
+                        <Label Style="{StaticResource Etiqueta}" Text="Número:" Grid.Row="1" Grid.Column="0"/>
+                        <Label x:Name="lblIdent" Style="{StaticResource Dato}" Grid.Row="1" Grid.Column="1"/>
+
+                        <Label Style="{StaticResource Etiqueta}" Text="Nombres:" Grid.Row="2" Grid.Column="0"/>
+                        <Label x:Name="lblNombres" Style="{StaticResource Dato}" Grid.Row="2" Grid.Column="1"/>
+
+                        <Label Style="{StaticResource Etiqueta}" Text="Apellidos:" Grid.Row="3" Grid.Column="0"/>
+                        <Label x:Name="lblApellidos" Style="{StaticResource Dato}" Grid.Row="3" Grid.Column="1"/>
+
+                        <Label Style="{StaticResource Etiqueta}" Text="Fecha:" Grid.Row="4" Grid.Column="0"/>
+                        <Label x:Name="lblFecha" Style="{StaticResource Dato}" Grid.Row="4" Grid.Column="1"/>
+
+                        <Label Style="{StaticResource Etiqueta}" Text="Correo:" Grid.Row="5" Grid.Column="0"/>
+                        <Label x:Name="lblCorreo" Style="{StaticResource Dato}" Grid.Row="5" Grid.Column="1"/>
+
+                        <Label Style="{StaticResource Etiqueta}" Text="Salario:" Grid.Row="6" Grid.Column="0"/>
+                        <Label x:Name="lblSalario" Style="{StaticResource Dato}" Grid.Row="6" Grid.Column="1"/>
+
+                        <Label Style="{StaticResource Etiqueta}" Text="Aporte IESS (9.45%):" Grid.Row="7" Grid.Column="0"/>
+                        <Label x:Name="lblIess" Style="{StaticResource Dato}" Grid.Row="7" Grid.Column="1"/>
+                    </Grid>
+
+                    <Button Text="Exportar a .txt" Clicked="BtnExportar_Clicked" />
+                </VerticalStackLayout>
+            </Frame>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

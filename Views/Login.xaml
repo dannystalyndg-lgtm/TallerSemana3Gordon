@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TallerSemana3Gordon.Views.Login"
+             Title="Login"
+             BackgroundColor="#F5F6FA">
+
+    <ContentPage.Resources>
+        <Style TargetType="Entry">
+            <Setter Property="TextColor" Value="Black"/>
+            <Setter Property="PlaceholderColor" Value="#6B7280"/>
+            <Setter Property="BackgroundColor" Value="White"/>
+            <Setter Property="FontSize" Value="16"/>
+        </Style>
+        <Style TargetType="Label">
+            <Setter Property="TextColor" Value="Black"/>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#B39DDB"/>
+            <Setter Property="TextColor" Value="Black"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="14,12"/>
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid Padding="24" RowDefinitions="Auto,*,Auto">
+        <Label Text="Taller Semana 3 - Login"
+               FontSize="22"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               Margin="0,8,0,24"/>
+
+        <VerticalStackLayout Spacing="14" Grid.Row="1">
+            
+            <Entry x:Name="txtUsuario" Placeholder="Usuario"/>
+            <Entry x:Name="txtClave" Placeholder="Contraseña" IsPassword="True"/>
+            <Button Text="Ingresar" Clicked="BtnIngresar_Clicked"/>
+            <Button Text="Limpiar"  Clicked="BtnLimpiar_Clicked"/>
+        </VerticalStackLayout>
+
+        <Label Grid.Row="2"
+               Text="Usuarios válidos: Carlos, Ana, Jose"
+               FontSize="12"
+               HorizontalOptions="Center"
+               Margin="0,24,0,0"/>
+    </Grid>
+</ContentPage>
